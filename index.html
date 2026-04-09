@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>HabitForge 🔥 — Habit Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Floating Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal login-modal">
+            <div class="login-hero">
+                <div class="login-logo">🔥</div>
+                <h2>Welcome to HabitForge</h2>
+                <p>Track habits. Build discipline. Transform your life.</p>
+            </div>
+            <div class="login-body">
+                <button class="btn btn-google" onclick="signInWithGoogle()">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+                    Sign in with Google
+                </button>
+                <div class="login-divider">
+                    <span>or use email</span>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary btn-full" onclick="signInWithEmail()">Sign In</button>
+                <button class="btn btn-ghost btn-full" onclick="signUpWithEmail()">Create Account</button>
+                <button class="btn btn-ghost btn-full btn-skip" onclick="skipLogin()">Skip for now →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Popup Modal -->
+    <div id="reminder-popup" class="modal-overlay hidden">
+        <div class="modal reminder-modal">
+            <div class="modal-icon">⚠️</div>
+            <h2>Don't Break Your Streak!</h2>
+            <p id="reminder-msg">You haven't tracked your habits today. Your streak is at risk!</p>
+            <div id="unchecked-habits-list"></div>
+            <button class="btn btn-primary" onclick="closeReminderPopup()">Track Now 🔥</button>
+            <button class="btn btn-ghost" onclick="dismissReminder()">Remind Me Later</button>
+        </div>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div id="add-habit-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Habit</h2>
+                <button class="modal-close" onclick="closeAddHabitModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Habit Name</label>
+                    <input type="text" id="habit-name-input" placeholder="e.g., Morning Meditation" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label>Habit Type</label>
+                    <div class="habit-type-selector">
+                        <button class="type-btn active" data-type="positive" onclick="selectHabitType('positive')">
+                            <span class="type-icon">✅</span>
+                            <span>Positive</span>
+                            <small>Build good habits</small>
+                        </button>
+                        <button class="type-btn" data-type="negative" onclick="selectHabitType('negative')">
+                            <span class="type-icon">💀</span>
+                            <span>Negative</span>
+                            <small>Break bad habits</small>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Icon (emoji)</label>
+                    <div class="emoji-picker">
+                        <button class="emoji-btn active" data-emoji="⭐">⭐</button>
+                        <button class="emoji-btn" data-emoji="📚">📚</button>
+                        <button class="emoji-btn" data-emoji="💪">💪</button>
+                        <button class="emoji-btn" data-emoji="🧘">🧘</button>
+                        <button class="emoji-btn" data-emoji="💻">💻</button>
+                        <button class="emoji-btn" data-emoji="🏃">🏃</button>
+                        <button class="emoji-btn" data-emoji="🙏">🙏</button>
+                        <button class="emoji-btn" data-emoji="💤">💤</button>
+                        <button class="emoji-btn" data-emoji="🍎">🍎</button>
+                        <button class="emoji-btn" data-emoji="🚭">🚭</button>
+                        <button class="emoji-btn" data-emoji="🍺">🍺</button>
+                        <button class="emoji-btn" data-emoji="📱">📱</button>
+                        <button class="emoji-btn" data-emoji="🎮">🎮</button>
+                        <button class="emoji-btn" data-emoji="☕">☕</button>
+                        <button class="emoji-btn" data-emoji="✍️">✍️</button>
+                        <button class="emoji-btn" data-emoji="🎵">🎵</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeAddHabitModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addHabit()">Add Habit 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Settings Modal -->
+    <div id="reminder-settings-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>⏰ Reminder Settings</h2>
+                <button class="modal-close" onclick="closeReminderSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Enable Reminders</label>
+                    <label class="switch">
+                        <input type="checkbox" id="reminder-toggle" onchange="toggleReminder()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Reminder Time</label>
+                    <input type="time" id="reminder-time" value="21:00" onchange="saveReminderTime()">
+                </div>
+                <div class="form-group">
+                    <label>Notification Type</label>
+                    <div class="notif-type-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notif-browser" checked onchange="saveNotifPrefs()">
+                            <span>🔔 Browser Notification</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="notif-popup" checked onchange="saveNotifPrefs()">
+                            <span>💬 In-App Popup</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeReminderSettings()">Save ✓</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🔥</span>
+                    <h1>HabitForge</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-icon theme-toggle" onclick="toggleTheme()" title="Toggle theme" id="theme-toggle-btn">
+                        <span class="theme-icon-dark">🌙</span>
+                        <span class="theme-icon-light">☀️</span>
+                    </button>
+                    <button class="btn btn-icon" onclick="openReminderSettings()" title="Reminder Settings">⏰</button>
+                    <!-- Profile Area -->
+                    <div class="profile-area" id="profile-area">
+                        <button class="btn btn-icon profile-btn" onclick="toggleProfileDropdown()" id="profile-btn" title="Profile">
+                            <span id="profile-avatar-icon">👤</span>
+                        </button>
+                        <div class="profile-dropdown hidden" id="profile-dropdown">
+                            <div class="profile-dropdown-header" id="profile-dropdown-header">
+                                <div class="profile-avatar-large" id="profile-avatar-large">👤</div>
+                                <div class="profile-name" id="profile-display-name">Guest</div>
+                                <div class="profile-email" id="profile-display-email">Not signed in</div>
+                            </div>
+                            <div class="profile-dropdown-actions">
+                                <button class="btn btn-ghost btn-full btn-sm" id="auth-action-btn" onclick="handleAuthAction()">Sign In</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent" onclick="openAddHabitModal()">+ Add Habit</button>
+                </div>
+            </div>
+            <!-- Month Navigation -->
+            <div class="month-nav">
+                <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
+                <h2 id="current-month-label">June 2025</h2>
+                <button class="nav-btn" onclick="changeMonth(1)">▶</button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="tracker" onclick="switchTab('tracker')">
+                <span class="tab-icon">📋</span>
+                <span class="tab-label">Tracker</span>
+            </button>
+            <button class="tab-btn" data-tab="streaks" onclick="switchTab('streaks')">
+                <span class="tab-icon">🔥</span>
+                <span class="tab-label">Streaks</span>
+            </button>
+            <button class="tab-btn" data-tab="charts" onclick="switchTab('charts')">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">Graphs</span>
+            </button>
+            <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">
+                <span class="tab-icon">📝</span>
+                <span class="tab-label">Summary</span>
+            </button>
+            <button class="tab-btn" data-tab="motivation" onclick="switchTab('motivation')">
+                <span class="tab-icon">💡</span>
+                <span class="tab-label">Motivate</span>
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content">
+            <!-- TRACKER TAB -->
+            <section id="tab-tracker" class="tab-pane active">
+                <div class="tracker-scroll-container">
+                    <div id="tracker-grid" class="tracker-grid">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+                <div class="tracker-legend">
+                    <span class="legend-item"><span class="legend-dot positive"></span> Positive Habit Done</span>
+                    <span class="legend-item"><span class="legend-dot negative"></span> Negative Habit Done (Bad!)</span>
+                    <span class="legend-item"><span class="legend-dot empty"></span> Not Done</span>
+                </div>
+            </section>
+
+            <!-- STREAKS TAB -->
+            <section id="tab-streaks" class="tab-pane">
+                <div class="streaks-container" id="streaks-container">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+
+            <!-- CHARTS TAB -->
+            <section id="tab-charts" class="tab-pane">
+                <div class="charts-container">
+                    <div class="chart-card positive-chart">
+                        <h3>✅ Positive Habits Progress</h3>
+                        <p class="chart-subtitle">Keep pushing! Every green bar is a win.</p>
+                        <canvas id="positive-chart"></canvas>
+                    </div>
+                    <div class="chart-card negative-chart">
+                        <h3>💀 Negative Habits (The Enemy)</h3>
+                        <p class="chart-subtitle">Every red bar is a setback. Crush these!</p>
+                        <canvas id="negative-chart"></canvas>
+                    </div>
+                    <div class="chart-card overview-chart">
+                        <h3>📊 Overall Habit Distribution</h3>
+                        <canvas id="overview-chart"></canvas>
+                    </div>
+                    <div class="chart-card trend-chart">
+                        <h3>📈 Daily Completion Trend</h3>
+                        <canvas id="trend-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUMMARY TAB -->
+            <section id="tab-summary" class="tab-pane">
+                <div class="summary-container" id="summary-container">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+
+            <!-- MOTIVATION TAB -->
+            <section id="tab-motivation" class="tab-pane">
+                <div class="motivation-container" id="motivation-container">
+                    <!-- Generated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Motivational Banner -->
+        <div class="motivational-banner" id="motivational-banner">
+            <p id="banner-quote">"The secret of getting ahead is getting started." — Mark Twain</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/quotes.js"></script>
+    <script src="js/habits.js"></script>
+    <script src="js/tracker.js"></script>
+    <script src="js/streaks.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/summary.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/confetti.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

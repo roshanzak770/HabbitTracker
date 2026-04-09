@@ -1,0 +1,1080 @@
+/* ============================================
+   HabitForge — Enhanced Animations & Aesthetics
+   ============================================ */
+
+/* ============================================
+   ANIMATED AURORA BACKGROUND
+   ============================================ */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 10%, rgba(0, 230, 118, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 90% 20%, rgba(68, 138, 255, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 50% 90%, rgba(179, 136, 255, 0.06) 0%, transparent 60%);
+    animation: aurora-shift 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(255, 145, 0, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 20% 80%, rgba(0, 229, 255, 0.03) 0%, transparent 60%);
+    animation: aurora-shift2 15s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-shift {
+    0%   { transform: scale(1) translate(0, 0); }
+    33%  { transform: scale(1.05) translate(2%, -2%); }
+    66%  { transform: scale(0.97) translate(-2%, 3%); }
+    100% { transform: scale(1.03) translate(1%, -1%); }
+}
+
+@keyframes aurora-shift2 {
+    0%   { transform: scale(1) translate(0, 0); }
+    50%  { transform: scale(1.08) translate(-3%, 2%); }
+    100% { transform: scale(0.95) translate(2%, -3%); }
+}
+
+/* All app content must sit above background */
+.app-container, .motivational-banner {
+    position: relative;
+    z-index: 1;
+}
+
+.modal-overlay {
+    z-index: 9000;
+}
+
+/* ============================================
+   FLOATING ORBS
+   ============================================ */
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    opacity: 0.18;
+    animation: orb-float linear infinite;
+}
+
+.orb-1 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(0,230,118,0.6), transparent 70%);
+    top: -100px; left: -100px;
+    animation-duration: 20s;
+}
+
+.orb-2 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(68,138,255,0.6), transparent 70%);
+    top: 30%; right: -80px;
+    animation-duration: 25s;
+    animation-delay: -8s;
+}
+
+.orb-3 {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(179,136,255,0.5), transparent 70%);
+    bottom: 15%; left: 10%;
+    animation-duration: 18s;
+    animation-delay: -5s;
+}
+
+.orb-4 {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,145,0,0.4), transparent 70%);
+    bottom: 5%; right: 15%;
+    animation-duration: 22s;
+    animation-delay: -12s;
+}
+
+@keyframes orb-float {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    25%  { transform: translate(30px, -20px) rotate(90deg); }
+    50%  { transform: translate(-15px, 40px) rotate(180deg); }
+    75%  { transform: translate(25px, 15px) rotate(270deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* ============================================
+   HEADER ENHANCEMENTS
+   ============================================ */
+.app-header {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+}
+
+.app-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(0,230,118,0.5),
+        rgba(68,138,255,0.5),
+        rgba(179,136,255,0.5),
+        transparent
+    );
+    animation: header-shimmer 4s ease-in-out infinite;
+}
+
+@keyframes header-shimmer {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+}
+
+/* Logo enhanced pulse */
+.logo-icon {
+    display: inline-block;
+    animation: logo-bounce 2.5s ease-in-out infinite !important;
+    filter: drop-shadow(0 0 12px rgba(255,145,0,0.7));
+}
+
+@keyframes logo-bounce {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 10px rgba(255,145,0,0.6)); }
+    25%       { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(0 0 20px rgba(255,145,0,0.9)); }
+    50%       { transform: scale(1.05) rotate(3deg); filter: drop-shadow(0 0 14px rgba(255,145,0,0.7)); }
+    75%       { transform: scale(1.1) rotate(-2deg); filter: drop-shadow(0 0 18px rgba(255,145,0,0.8)); }
+}
+
+/* Logo text animated gradient */
+.logo h1 {
+    background: linear-gradient(135deg,
+        var(--accent-green) 0%,
+        var(--accent-blue) 40%,
+        var(--accent-purple) 70%,
+        var(--accent-green) 100%
+    ) !important;
+    background-size: 200% auto !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    animation: text-shimmer 4s linear infinite !important;
+}
+
+@keyframes text-shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* ============================================
+   TAB NAVIGATION ENHANCEMENTS
+   ============================================ */
+.tab-nav {
+    background: rgba(255,255,255,0.03) !important;
+    border: 1px solid rgba(255,255,255,0.07) !important;
+    position: relative;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.tab-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.tab-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.tab-btn:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg,
+        rgba(0,230,118,0.12),
+        rgba(68,138,255,0.12)
+    ) !important;
+    box-shadow:
+        0 2px 12px rgba(0,230,118,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.1) !important;
+    border: 1px solid rgba(0,230,118,0.2) !important;
+}
+
+.tab-btn.active .tab-icon {
+    animation: tab-icon-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tab-icon-bounce {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.4) rotate(-5deg); }
+    100% { transform: scale(1); }
+}
+
+.tab-btn .tab-icon {
+    transition: transform 0.2s ease;
+}
+
+.tab-btn:hover .tab-icon {
+    transform: scale(1.2) rotate(-5deg);
+}
+
+/* ============================================
+   TAB PANE TRANSITIONS
+   ============================================ */
+.tab-pane {
+    animation: none;
+}
+
+.tab-pane.active {
+    animation: tab-enter 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+}
+
+@keyframes tab-enter {
+    0%  { opacity: 0; transform: translateY(16px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================
+   BUTTON ENHANCEMENTS
+   ============================================ */
+.btn {
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 5px; height: 5px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    opacity: 0;
+}
+
+.btn:active::after {
+    transform: translate(-50%, -50%) scale(25);
+    opacity: 0;
+    transition: 0s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00e676, #00c853, #69f0ae) !important;
+    background-size: 200% 200% !important;
+    animation: btn-gradient-shift 3s ease infinite !important;
+    box-shadow:
+        0 4px 15px rgba(0,230,118,0.4),
+        0 0 0 0 rgba(0,230,118,0.4) !important;
+}
+
+.btn-primary:hover {
+    animation: btn-gradient-shift 1s ease infinite, btn-glow-pulse 1.5s ease infinite !important;
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow:
+        0 8px 30px rgba(0,230,118,0.5),
+        0 0 20px rgba(0,230,118,0.3) !important;
+}
+
+@keyframes btn-gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50%       { background-position: 100% 50%; }
+}
+
+@keyframes btn-glow-pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(0,230,118,0.5), 0 0 20px rgba(0,230,118,0.3); }
+    50%       { box-shadow: 0 8px 30px rgba(0,230,118,0.7), 0 0 40px rgba(0,230,118,0.5); }
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, #448aff, #7c4dff, #b388ff) !important;
+    background-size: 200% 200% !important;
+    animation: btn-gradient-shift 4s ease infinite !important;
+    box-shadow: 0 4px 15px rgba(68,138,255,0.4) !important;
+}
+
+.btn-accent:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 8px 30px rgba(68,138,255,0.6) !important;
+}
+
+/* Add Habit button — always pulsing */
+header .btn-accent {
+    animation: btn-gradient-shift 4s ease infinite, add-btn-pulse 3s ease-in-out infinite !important;
+}
+
+@keyframes add-btn-pulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(68,138,255,0.4), 0 0 0 0 rgba(68,138,255,0.3); }
+    50%       { box-shadow: 0 4px 25px rgba(68,138,255,0.6), 0 0 0 6px rgba(68,138,255,0); }
+}
+
+.btn-icon:hover {
+    background: rgba(255,255,255,0.12) !important;
+    transform: scale(1.1) rotate(5deg) !important;
+    box-shadow: 0 4px 15px rgba(255,255,255,0.1) !important;
+}
+
+.nav-btn:hover {
+    transform: scale(1.15) !important;
+    background: rgba(255,255,255,0.12) !important;
+    box-shadow: 0 0 15px rgba(68,138,255,0.3) !important;
+}
+
+/* ============================================
+   TRACKER GRID ENHANCEMENTS
+   ============================================ */
+.habit-checkbox {
+    position: relative;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.habit-checkbox:hover:not(.locked) {
+    transform: scale(1.25) !important;
+    border-color: rgba(255,255,255,0.6) !important;
+    box-shadow: 0 0 12px rgba(255,255,255,0.2) !important;
+}
+
+.habit-checkbox.checked-positive {
+    animation: check-bounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    box-shadow:
+        0 0 15px rgba(0,230,118,0.7),
+        0 0 30px rgba(0,230,118,0.3) !important;
+}
+
+.habit-checkbox.checked-negative {
+    animation: check-bounce 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    box-shadow:
+        0 0 15px rgba(255,23,68,0.7),
+        0 0 30px rgba(255,23,68,0.3) !important;
+}
+
+@keyframes check-bounce {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.5) rotate(10deg); }
+    70%  { transform: scale(0.9) rotate(-5deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Today's row glows stronger */
+.check-cell.today {
+    background: rgba(0,230,118,0.06) !important;
+    position: relative;
+}
+
+.day-label.today {
+    background: rgba(0,230,118,0.08) !important;
+}
+
+.day-label.today::before {
+    animation: today-dot-pulse 1.5s ease-in-out infinite !important;
+}
+
+@keyframes today-dot-pulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(0,230,118,0.6), 0 0 0 0 rgba(0,230,118,0.4); }
+    50%       { box-shadow: 0 0 10px rgba(0,230,118,0.9), 0 0 8px rgba(0,230,118,0.2); }
+}
+
+/* ============================================
+   STREAK CARD ENHANCEMENTS
+   ============================================ */
+.streak-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+    animation: card-enter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+.streak-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,0.04),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.streak-card:hover::before {
+    left: 150%;
+}
+
+.streak-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 30px rgba(0,230,118,0.1) !important;
+}
+
+.streak-card.negative-streak:hover {
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 30px rgba(255,23,68,0.1) !important;
+}
+
+.streak-card.positive-streak {
+    border-left: 4px solid var(--accent-green) !important;
+    box-shadow: -2px 0 15px rgba(0,230,118,0.1);
+}
+
+.streak-card.negative-streak {
+    border-left: 4px solid var(--accent-red) !important;
+    box-shadow: -2px 0 15px rgba(255,23,68,0.1);
+}
+
+/* Stagger card entrance */
+.streak-card:nth-child(1) { animation-delay: 0.05s; }
+.streak-card:nth-child(2) { animation-delay: 0.10s; }
+.streak-card:nth-child(3) { animation-delay: 0.15s; }
+.streak-card:nth-child(4) { animation-delay: 0.20s; }
+.streak-card:nth-child(5) { animation-delay: 0.25s; }
+.streak-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes card-enter {
+    0%  { opacity: 0; transform: translateY(24px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Fire emoji animated */
+.streak-stat-value.fire {
+    animation: fire-dance 1.8s ease-in-out infinite !important;
+    display: inline-block;
+}
+
+@keyframes fire-dance {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+    25%       { transform: scale(1.1) rotate(-3deg); filter: brightness(1.2); }
+    50%       { transform: scale(1.05) rotate(2deg); filter: brightness(1.3); }
+    75%       { transform: scale(1.12) rotate(-2deg); filter: brightness(1.15); }
+}
+
+/* Progress bar shimmer */
+.streak-progress-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.streak-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: progress-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes progress-shimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+}
+
+/* ============================================
+   CHART CARD ENHANCEMENTS
+   ============================================ */
+.chart-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+    animation: card-enter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+.chart-card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 25px rgba(68,138,255,0.08) !important;
+}
+
+.chart-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: inherit;
+    filter: brightness(1.5);
+}
+
+.chart-card.positive-chart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,230,118,0.06), transparent 60%);
+    pointer-events: none;
+}
+
+.chart-card.negative-chart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,23,68,0.06), transparent 60%);
+    pointer-events: none;
+}
+
+.chart-card.overview-chart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(68,138,255,0.06), transparent 60%);
+    pointer-events: none;
+}
+
+.chart-card.trend-chart::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(179,136,255,0.06), transparent 60%);
+    pointer-events: none;
+}
+
+.chart-card h3, .chart-card .chart-subtitle, .chart-card canvas {
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================
+   QUOTE CARD ENHANCEMENTS
+   ============================================ */
+.quote-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+    animation: card-enter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.quote-card:nth-child(1) { animation-delay: 0.05s; }
+.quote-card:nth-child(2) { animation-delay: 0.10s; }
+.quote-card:nth-child(3) { animation-delay: 0.15s; }
+.quote-card:nth-child(4) { animation-delay: 0.20s; }
+.quote-card:nth-child(5) { animation-delay: 0.25s; }
+.quote-card:nth-child(6) { animation-delay: 0.30s; }
+.quote-card:nth-child(7) { animation-delay: 0.35s; }
+.quote-card:nth-child(8) { animation-delay: 0.40s; }
+.quote-card:nth-child(9) { animation-delay: 0.45s; }
+
+.quote-card:hover {
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        0 0 30px rgba(68,138,255,0.1) !important;
+}
+
+.quote-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255,255,255,0.05),
+        transparent
+    );
+    transition: left 0.7s ease;
+}
+
+.quote-card:hover::after {
+    left: 160%;
+}
+
+/* Gradient borders on quote cards */
+.quote-card.gradient-1 {
+    border: 1px solid rgba(0,230,118,0.2) !important;
+    box-shadow: 0 0 20px rgba(0,230,118,0.05);
+}
+.quote-card.gradient-2 {
+    border: 1px solid rgba(68,138,255,0.2) !important;
+    box-shadow: 0 0 20px rgba(68,138,255,0.05);
+}
+.quote-card.gradient-3 {
+    border: 1px solid rgba(179,136,255,0.2) !important;
+    box-shadow: 0 0 20px rgba(179,136,255,0.05);
+}
+.quote-card.gradient-4 {
+    border: 1px solid rgba(255,145,0,0.2) !important;
+    box-shadow: 0 0 20px rgba(255,145,0,0.05);
+}
+.quote-card.gradient-5 {
+    border: 1px solid rgba(255,214,0,0.2) !important;
+    box-shadow: 0 0 20px rgba(255,214,0,0.05);
+}
+.quote-card.gradient-6 {
+    border: 1px solid rgba(0,229,255,0.2) !important;
+    box-shadow: 0 0 20px rgba(0,229,255,0.05);
+}
+
+/* ============================================
+   MOTIVATIONAL BANNER ENHANCEMENT
+   ============================================ */
+.motivational-banner {
+    background: linear-gradient(
+        135deg,
+        rgba(10,10,20,0.96),
+        rgba(15,15,30,0.98)
+    ) !important;
+    border-top: none !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.motivational-banner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(0,230,118,0.6),
+        rgba(68,138,255,0.6),
+        rgba(179,136,255,0.6),
+        transparent
+    );
+    animation: header-shimmer 4s ease-in-out infinite;
+}
+
+.motivational-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(0,230,118,0.03) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(68,138,255,0.03) 100%
+    );
+    animation: banner-bg-shift 8s ease-in-out infinite alternate;
+}
+
+@keyframes banner-bg-shift {
+    0%   { opacity: 0.5; transform: translateX(-5%); }
+    100% { opacity: 1; transform: translateX(5%); }
+}
+
+.motivational-banner p {
+    position: relative;
+    z-index: 1;
+    color: rgba(200,200,220,0.85) !important;
+    font-size: 0.82rem !important;
+}
+
+/* ============================================
+   MODAL ENHANCEMENTS
+   ============================================ */
+.modal {
+    animation: modal-enter 0.35s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(255,255,255,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+
+@keyframes modal-enter {
+    0%  { opacity: 0; transform: scale(0.9) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-overlay {
+    animation: overlay-enter 0.25s ease !important;
+}
+
+@keyframes overlay-enter {
+    0%  { opacity: 0; backdrop-filter: blur(0); }
+    100% { opacity: 1; backdrop-filter: blur(8px); }
+}
+
+.login-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.login-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(0,230,118,0.05),
+        rgba(68,138,255,0.05),
+        rgba(179,136,255,0.05),
+        rgba(0,230,118,0.05)
+    );
+    animation: conic-spin 15s linear infinite;
+}
+
+@keyframes conic-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.login-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Login logo enhanced */
+.login-logo {
+    animation: login-logo-spin 3s ease-in-out infinite !important;
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(255,145,0,0.8));
+}
+
+@keyframes login-logo-spin {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 15px rgba(255,145,0,0.7)); }
+    25%       { transform: scale(1.2) rotate(-8deg); filter: drop-shadow(0 0 25px rgba(255,145,0,1)); }
+    50%       { transform: scale(1.1) rotate(5deg); filter: drop-shadow(0 0 20px rgba(255,145,0,0.9)); }
+    75%       { transform: scale(1.15) rotate(-3deg); filter: drop-shadow(0 0 22px rgba(255,145,0,0.85)); }
+}
+
+/* ============================================
+   SUMMARY SECTION ENHANCEMENTS
+   ============================================ */
+.summary-greeting-card {
+    position: relative;
+    overflow: hidden;
+    animation: card-enter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+}
+
+.summary-greeting-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(0,230,118,0.05),
+        rgba(68,138,255,0.05),
+        rgba(179,136,255,0.05)
+    );
+    animation: greeting-shift 6s ease-in-out infinite alternate;
+}
+
+@keyframes greeting-shift {
+    0%   { transform: scale(1) translate(0,0); }
+    100% { transform: scale(1.1) translate(-3%, 3%); }
+}
+
+.summary-greeting {
+    animation: text-shimmer 4s linear infinite !important;
+    background-size: 200% auto !important;
+}
+
+.summary-grade {
+    animation: grade-pulse 2s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes grade-pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.05); }
+}
+
+.summary-grade.grade-a {
+    text-shadow: 0 0 40px rgba(0,230,118,0.8), 0 0 80px rgba(0,230,118,0.4) !important;
+}
+
+.summary-section {
+    animation: card-enter 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+    transition: all 0.3s ease;
+}
+
+.summary-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.summary-habit-bar-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-habit-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: progress-shimmer 2.5s ease-in-out infinite;
+}
+
+/* ============================================
+   PROFILE AREA ENHANCEMENTS
+   ============================================ */
+.avatar-initials-sm,
+.avatar-initials-lg {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)) !important;
+    box-shadow: 0 0 15px rgba(68,138,255,0.5);
+    animation: avatar-glow 3s ease-in-out infinite;
+}
+
+@keyframes avatar-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(68,138,255,0.4); }
+    50%       { box-shadow: 0 0 20px rgba(68,138,255,0.7), 0 0 30px rgba(179,136,255,0.3); }
+}
+
+.profile-dropdown {
+    animation: dropdown-enter 0.25s cubic-bezier(0.34, 1.2, 0.64, 1) !important;
+}
+
+@keyframes dropdown-enter {
+    0%  { opacity: 0; transform: translateY(-8px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ============================================
+   MONTH NAVIGATION ENHANCEMENTS
+   ============================================ */
+.month-nav h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.month-nav h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 50%;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    border-radius: 1px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.month-nav:hover h2::after {
+    width: 60%;
+}
+
+/* ============================================
+   FORM INPUT ENHANCEMENTS
+   ============================================ */
+.form-group input:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow:
+        0 0 0 3px rgba(68,138,255,0.2),
+        0 0 20px rgba(68,138,255,0.1) !important;
+    transform: scale(1.005);
+}
+
+.emoji-btn {
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.emoji-btn:hover {
+    transform: scale(1.3) rotate(-5deg) !important;
+    background: rgba(255,255,255,0.12) !important;
+    box-shadow: 0 4px 15px rgba(68,138,255,0.2) !important;
+}
+
+.emoji-btn.active {
+    transform: scale(1.2) !important;
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 15px rgba(68,138,255,0.4) !important;
+}
+
+/* ============================================
+   LOADING SPINNER ENHANCEMENT
+   ============================================ */
+.loading-spinner {
+    border: 3px solid rgba(255,255,255,0.05) !important;
+    border-top-color: var(--accent-blue) !important;
+    border-right-color: var(--accent-purple) !important;
+    box-shadow: 0 0 15px rgba(68,138,255,0.3);
+}
+
+/* ============================================
+   TRACKER LEGEND ENHANCEMENT
+   ============================================ */
+.legend-dot.positive {
+    box-shadow:
+        0 0 8px rgba(0,230,118,0.6),
+        0 0 16px rgba(0,230,118,0.3) !important;
+    animation: legend-glow-green 2s ease-in-out infinite;
+}
+
+.legend-dot.negative {
+    box-shadow:
+        0 0 8px rgba(255,23,68,0.6),
+        0 0 16px rgba(255,23,68,0.3) !important;
+    animation: legend-glow-red 2s ease-in-out infinite;
+}
+
+@keyframes legend-glow-green {
+    0%, 100% { box-shadow: 0 0 8px rgba(0,230,118,0.6), 0 0 16px rgba(0,230,118,0.3); }
+    50%       { box-shadow: 0 0 12px rgba(0,230,118,0.9), 0 0 24px rgba(0,230,118,0.5); }
+}
+
+@keyframes legend-glow-red {
+    0%, 100% { box-shadow: 0 0 8px rgba(255,23,68,0.6), 0 0 16px rgba(255,23,68,0.3); }
+    50%       { box-shadow: 0 0 12px rgba(255,23,68,0.9), 0 0 24px rgba(255,23,68,0.5); }
+}
+
+/* ============================================
+   SCROLLBAR ENHANCEMENT
+   ============================================ */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(68,138,255,0.3), rgba(179,136,255,0.3)) !important;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(68,138,255,0.5), rgba(179,136,255,0.5)) !important;
+}
+
+/* ============================================
+   LIGHT THEME OVERRIDES
+   ============================================ */
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(ellipse 80% 60% at 10% 10%, rgba(0,200,83,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 90% 20%, rgba(41,98,255,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 70% at 50% 90%, rgba(124,77,255,0.04) 0%, transparent 60%);
+}
+
+[data-theme="light"] .orb {
+    opacity: 0.08;
+}
+
+[data-theme="light"] .app-header::after {
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(0,200,83,0.6),
+        rgba(41,98,255,0.6),
+        rgba(124,77,255,0.6),
+        transparent
+    );
+}
+
+[data-theme="light"] .streak-card:hover {
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.12),
+        0 0 30px rgba(0,200,83,0.08) !important;
+}
+
+[data-theme="light"] .motivational-banner::before {
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(0,200,83,0.4),
+        rgba(41,98,255,0.4),
+        rgba(124,77,255,0.4),
+        transparent
+    );
+}
+
+[data-theme="light"] .btn-primary {
+    box-shadow: 0 4px 15px rgba(0,200,83,0.3) !important;
+}
+
+[data-theme="light"] .summary-grade.grade-a {
+    text-shadow: 0 0 30px rgba(0,200,83,0.5) !important;
+}
+
+/* ============================================
+   MISC ENHANCEMENTS
+   ============================================ */
+
+/* Smooth entrance for tracker grid */
+#tracker-grid {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Smooth entrance for streaks container */
+#streaks-container {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Smooth entrance for summary */
+#summary-container {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Empty state enhancement */
+.empty-state-icon {
+    animation: empty-float 3s ease-in-out infinite;
+    opacity: 0.7 !important;
+}
+
+@keyframes empty-float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+}
+
+/* Header cell top-border glow on positive/negative */
+.tracker-grid .header-cell.positive-header {
+    box-shadow: 0 -2px 10px rgba(0,230,118,0.15) inset;
+}
+
+.tracker-grid .header-cell.negative-header {
+    box-shadow: 0 -2px 10px rgba(255,23,68,0.15) inset;
+}
+
+/* Delete habit button hover glow */
+.tracker-grid .header-cell .delete-habit-btn:hover {
+    box-shadow: 0 0 8px rgba(255,23,68,0.3) !important;
+}
+
+/* Summary greeting card sparkle */
+.summary-greeting {
+    position: relative;
+}
+
+/* Refresh quotes button */
+.refresh-quotes-btn .btn {
+    position: relative;
+}
+
+.refresh-quotes-btn .btn:hover .btn-icon,
+.refresh-quotes-btn .btn:hover {
+    animation: spin-once 0.5s ease !important;
+}
+
+@keyframes spin-once {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Switch enhanced */
+.switch input:checked + .slider {
+    background: linear-gradient(135deg, var(--accent-green), #00c853) !important;
+    box-shadow: 0 0 10px rgba(0,230,118,0.4);
+}
+
+.slider::before {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3) !important;
+}
+
+/* Type button hover glow */
+.type-btn:hover {
+    border-color: rgba(255,255,255,0.2) !important;
+    box-shadow: 0 4px 15px rgba(68,138,255,0.1) !important;
+    transform: translateY(-2px);
+}
+
+.type-btn.active[data-type="positive"] {
+    box-shadow:
+        0 0 15px rgba(0,230,118,0.2),
+        inset 0 0 10px rgba(0,230,118,0.05) !important;
+}
+
+.type-btn.active[data-type="negative"] {
+    box-shadow:
+        0 0 15px rgba(255,23,68,0.2),
+        inset 0 0 10px rgba(255,23,68,0.05) !important;
+}
