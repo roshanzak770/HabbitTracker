@@ -918,7 +918,8 @@ body {
     background: var(--bg-primary) !important;
     text-align: left !important;
     padding-left: 12px !important;
-    min-width: 180px;
+    min-width: 220px;
+    width: 220px;
 }
 
 /* Day header cells */
@@ -953,9 +954,10 @@ body {
 /* Habit label rows (sticky left) */
 .habit-label-cell {
     display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 10px 8px 12px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding: 10px 10px 10px 12px;
     font-size: 0.82rem;
     font-weight: 600;
     position: sticky;
@@ -963,8 +965,11 @@ body {
     z-index: 5;
     background: var(--bg-primary);
     border-right: 2px solid var(--border-glass);
-    min-width: 180px;
-    white-space: nowrap;
+    min-width: 200px;
+    max-width: 220px;
+    width: 220px;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .habit-label-cell.positive-row {
@@ -975,16 +980,38 @@ body {
     border-left: 3px solid var(--accent-red);
 }
 
+/* Top row: emoji + name side by side */
+.habit-label-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    width: 100%;
+}
+
 .habit-label-emoji {
     font-size: 1.1rem;
     flex-shrink: 0;
+    line-height: 1.4;
 }
 
 .habit-label-text {
     flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
     color: var(--text-primary);
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+/* Bottom row: badge + delete button */
+.habit-label-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 4px;
+    margin-top: 2px;
 }
 
 .habit-label-cell .delete-habit-btn {
@@ -998,6 +1025,7 @@ body {
     padding: 2px 4px;
     border-radius: 4px;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .habit-label-cell .delete-habit-btn:hover {

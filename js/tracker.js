@@ -63,10 +63,14 @@ function renderTrackerGrid() {
         // Habit label cell (sticky left)
         html += `
             <div class="grid-cell habit-label-cell ${typeClass}">
-                <span class="habit-label-emoji">${habit.emoji}</span>
-                <span class="habit-label-text">${habit.name}</span>
-                <span class="habit-type-badge ${habit.type}">${habit.type === 'positive' ? '✓' : '✗'}</span>
-                <button class="delete-habit-btn" onclick="deleteHabit('${habit.id}')" title="Delete">🗑</button>
+                <div class="habit-label-top">
+                    <span class="habit-label-emoji">${habit.emoji}</span>
+                    <span class="habit-label-text">${habit.name}</span>
+                </div>
+                <div class="habit-label-bottom">
+                    <span class="habit-type-badge ${habit.type}">${habit.type === 'positive' ? '✓ Good' : '✗ Bad'}</span>
+                    <button class="delete-habit-btn" onclick="deleteHabit('${habit.id}')" title="Delete">🗑</button>
+                </div>
             </div>`;
 
         // Day cells for this habit
