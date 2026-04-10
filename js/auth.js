@@ -23,8 +23,11 @@ function initFirebase() {
             firebase.initializeApp(firebaseConfig);
             firebaseInitialized = true;
 
+            // Initialize Firestore
+            if (typeof initFirestore === 'function') initFirestore();
+
             // Listen for auth state changes
-            firebase.auth().onAuthStateChanged(user => {
+            firebase.auth().onAuthStateChanged(async user => {
                 if (user) {
                     currentUser = {
                         uid: user.uid,
@@ -34,6 +37,12 @@ function initFirebase() {
                         createdAt: user.metadata.creationTime,
                     };
                     localStorage.setItem('habitforge_user', JSON.stringify(currentUser));
+
+                    // Load this user's data from Firestore (cross-device sync)
+                    if (typeof loadFromFirestore === 'function') {
+                        await loadFromFirestore(user.uid);
+                    }
+
                     onUserSignedIn();
                     closeLoginModal();
                 } else {
@@ -200,6 +209,8 @@ function skipLogin() {
 // ============================================
 function onUserSignedIn() {
     updateProfileUI();
+    // Reload habit data scoped to this user's UID
+    if (typeof reloadDataForUser === 'function') reloadDataForUser();
     // Refresh summary if it's the active tab
     const activeTab = document.querySelector('.tab-btn.active')?.dataset.tab;
     if (activeTab === 'summary') renderSummary();
@@ -207,6 +218,8 @@ function onUserSignedIn() {
 
 function onUserSignedOut() {
     updateProfileUI();
+    // Reload data — will fall back to shared guest keys
+    if (typeof reloadDataForUser === 'function') reloadDataForUser();
 }
 
 function updateProfileUI() {

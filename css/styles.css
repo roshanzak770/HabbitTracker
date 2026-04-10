@@ -465,6 +465,50 @@ body {
 }
 
 /* ============================================
+   Sync Indicator
+   ============================================ */
+.sync-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid var(--border-glass);
+    transition: opacity 0.4s ease;
+    white-space: nowrap;
+}
+
+.sync-text {
+    font-size: 0.7rem;
+}
+
+.sync-syncing {
+    background: rgba(68, 138, 255, 0.1);
+    border-color: rgba(68, 138, 255, 0.3);
+    color: var(--accent-blue);
+}
+
+.sync-synced {
+    background: rgba(0, 230, 118, 0.1);
+    border-color: rgba(0, 230, 118, 0.3);
+    color: var(--accent-green);
+}
+
+.sync-offline {
+    background: rgba(255, 145, 0, 0.1);
+    border-color: rgba(255, 145, 0, 0.3);
+    color: var(--accent-orange);
+}
+
+.sync-error {
+    background: rgba(255, 23, 68, 0.1);
+    border-color: rgba(255, 23, 68, 0.3);
+    color: var(--accent-red);
+}
+
+/* ============================================
    App Container & Header
    ============================================ */
 .app-container {
@@ -622,6 +666,207 @@ body {
 /* ============================================
    TRACKER GRID
    ============================================ */
+
+/* Tracker header bar with hamburger */
+.tracker-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 4px 12px;
+}
+
+.tracker-header-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+.hamburger-btn:hover {
+    background: rgba(68,138,255,0.12);
+    border-color: rgba(68,138,255,0.3);
+}
+
+.hamburger-btn:hover span {
+    background: var(--accent-blue);
+}
+
+/* Sidebar panel */
+.tracker-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(160deg, rgba(18,18,28,0.98), rgba(10,10,20,0.99));
+    border-left: 1px solid var(--border-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -8px 0 40px rgba(0,0,0,0.5);
+    animation: slideInRight 0.3s cubic-bezier(0.34,1.2,0.64,1);
+    overflow-y: auto;
+}
+
+.tracker-sidebar.hidden {
+    display: none;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 16px 14px;
+    border-bottom: 1px solid var(--border-glass);
+    font-weight: 700;
+    font-size: 0.9rem;
+    position: sticky;
+    top: 0;
+    background: rgba(18,18,28,0.98);
+    z-index: 1;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.sidebar-close:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-primary);
+}
+
+.sidebar-content {
+    padding: 16px;
+    flex: 1;
+}
+
+.sidebar-today-stats {
+    margin-bottom: 20px;
+}
+
+.sidebar-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sidebar-stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.sidebar-stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 900;
+}
+
+.sidebar-stat-value.score-great { color: var(--accent-green); text-shadow: 0 0 15px rgba(0,230,118,0.4); }
+.sidebar-stat-value.score-ok    { color: var(--accent-orange); }
+.sidebar-stat-value.score-low   { color: var(--accent-red); }
+
+.sidebar-mini-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-mini-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-mini-emoji {
+    font-size: 1rem;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-mini-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.sidebar-mini-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+
+.sidebar-mini-bar-fill.positive {
+    background: linear-gradient(90deg, var(--accent-green), #69f0ae);
+}
+
+.sidebar-mini-bar-fill.negative {
+    background: linear-gradient(90deg, var(--accent-red), #ff5252);
+}
+
+.sidebar-mini-status {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-green);
+    width: 16px;
+    text-align: center;
+}
+
+.sidebar-mini-status.status-bad {
+    color: var(--accent-red);
+}
+
+.sidebar-chart-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+/* New tracker grid layout — habits as rows, days as columns */
 .tracker-scroll-container {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -650,7 +895,7 @@ body {
 }
 
 .tracker-grid .header-cell {
-    padding: 10px 8px;
+    padding: 8px 4px;
     font-weight: 700;
     font-size: 0.7rem;
     text-transform: uppercase;
@@ -662,75 +907,112 @@ body {
     top: 0;
     z-index: 10;
     white-space: nowrap;
+    text-align: center;
 }
 
-.tracker-grid .header-cell.positive-header {
+/* Corner cell */
+.header-corner-cell {
+    position: sticky !important;
+    left: 0;
+    z-index: 20 !important;
+    background: var(--bg-primary) !important;
+    text-align: left !important;
+    padding-left: 12px !important;
+    min-width: 180px;
+}
+
+/* Day header cells */
+.day-header-cell {
+    min-width: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.day-header-cell .day-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.day-header-cell .day-name {
+    font-size: 0.6rem;
+    opacity: 0.6;
+}
+
+.day-header-cell.today-col {
     color: var(--accent-green);
-    border-bottom-color: rgba(0, 230, 118, 0.3);
+    background: rgba(0,230,118,0.08) !important;
+    border-bottom-color: rgba(0,230,118,0.5) !important;
 }
 
-.tracker-grid .header-cell.negative-header {
-    color: var(--accent-red);
-    border-bottom-color: rgba(255, 23, 68, 0.3);
+.day-header-cell.weekend-col {
+    color: var(--accent-purple);
 }
 
-.tracker-grid .header-cell .habit-name-text {
-    display: block;
-    max-width: 80px;
+/* Habit label rows (sticky left) */
+.habit-label-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: var(--bg-primary);
+    border-right: 2px solid var(--border-glass);
+    min-width: 180px;
+    white-space: nowrap;
+}
+
+.habit-label-cell.positive-row {
+    border-left: 3px solid var(--accent-green);
+}
+
+.habit-label-cell.negative-row {
+    border-left: 3px solid var(--accent-red);
+}
+
+.habit-label-emoji {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.habit-label-text {
+    flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
-    margin: 0 auto;
+    color: var(--text-primary);
 }
 
-.tracker-grid .header-cell .delete-habit-btn {
-    display: block;
-    margin: 4px auto 0;
+.habit-label-cell .delete-habit-btn {
     background: none;
     border: none;
     color: var(--text-muted);
     font-size: 0.65rem;
     cursor: pointer;
-    opacity: 0.5;
+    opacity: 0.4;
     transition: var(--transition);
-    padding: 2px 6px;
+    padding: 2px 4px;
     border-radius: 4px;
+    flex-shrink: 0;
 }
 
-.tracker-grid .header-cell .delete-habit-btn:hover {
+.habit-label-cell .delete-habit-btn:hover {
     opacity: 1;
     color: var(--accent-red);
     background: var(--accent-red-dim);
 }
 
-.tracker-grid .day-label {
-    font-weight: 600;
-    color: var(--text-secondary);
-    text-align: left;
-    padding-left: 12px;
-    min-width: 50px;
-    display: flex;
-    align-items: center;
-    font-size: 0.8rem;
-    position: sticky;
-    left: 0;
-    background: var(--bg-primary);
-    z-index: 5;
+/* Today column highlight across all rows */
+.check-cell.today-col {
+    background: rgba(0,230,118,0.05) !important;
 }
 
-.tracker-grid .day-label.today {
-    color: var(--accent-green);
-    font-weight: 800;
-}
-
-.tracker-grid .day-label.today::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    background: var(--accent-green);
-    border-radius: 50%;
-    margin-right: 6px;
-    flex-shrink: 0;
-    box-shadow: 0 0 8px var(--accent-green-glow);
+.check-cell.weekend-col {
+    background: rgba(179,136,255,0.02);
 }
 
 .tracker-grid .check-cell {
@@ -1775,7 +2057,40 @@ body {
 }
 
 [data-theme="light"] .header-day-cell {
+    background: rgba(245, 246, 250, 0.98);
+}
+
+[data-theme="light"] .header-corner-cell {
+    background: var(--bg-primary) !important;
+}
+
+[data-theme="light"] .habit-label-cell {
     background: var(--bg-primary);
+    border-right-color: rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .tracker-sidebar {
+    background: linear-gradient(160deg, rgba(255,255,255,0.98), rgba(245,246,250,0.99));
+    border-left: 1px solid rgba(0,0,0,0.08);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+}
+
+[data-theme="light"] .sidebar-header {
+    background: rgba(255,255,255,0.98);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .sidebar-mini-bar-track {
+    background: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .hamburger-btn {
+    background: rgba(0,0,0,0.04);
+    border-color: rgba(0,0,0,0.1);
+}
+
+[data-theme="light"] .hamburger-btn span {
+    background: var(--text-secondary);
 }
 
 [data-theme="light"] .legend-dot.empty {

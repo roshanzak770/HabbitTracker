@@ -3,31 +3,55 @@
 // ============================================
 
 const STORAGE_KEY_HABITS = 'habitforge_habits';
-const STORAGE_KEY_DATA = 'habitforge_data';
+const STORAGE_KEY_DATA   = 'habitforge_data';
 
 // Default habits to start with
 const DEFAULT_HABITS = [
     { id: 'h1', name: 'Wake Up Early', type: 'positive', emoji: '⭐' },
     { id: 'h2', name: 'Morning Prayer', type: 'positive', emoji: '🙏' },
-    { id: 'h3', name: 'Read a Book', type: 'positive', emoji: '📚' },
-    { id: 'h4', name: 'Exercise', type: 'positive', emoji: '💪' },
-    { id: 'h5', name: 'Coding', type: 'positive', emoji: '💻' },
-    { id: 'h6', name: 'Social Media', type: 'negative', emoji: '📱' },
-    { id: 'h7', name: 'Junk Food', type: 'negative', emoji: '🍺' },
+    { id: 'h3', name: 'Read a Book',    type: 'positive', emoji: '📚' },
+    { id: 'h4', name: 'Exercise',       type: 'positive', emoji: '💪' },
+    { id: 'h5', name: 'Coding',         type: 'positive', emoji: '💻' },
+    { id: 'h6', name: 'Social Media',   type: 'negative', emoji: '📱' },
+    { id: 'h7', name: 'Junk Food',      type: 'negative', emoji: '🍺' },
 ];
 
 // Current state
-let habits = [];
-let habitData = {}; // { "2025-06-15": { "h1": true, "h2": false } }
+let habits     = [];
+let habitData  = {}; // { "2025-06-15": { "h1": true, "h2": false } }
 let selectedHabitType = 'positive';
-let selectedEmoji = '⭐';
+let selectedEmoji     = '⭐';
+
+// ============================================
+// Per-user storage keys
+// Returns keys scoped to the logged-in user's UID.
+// Falls back to shared keys for guest / unauthenticated use.
+// ============================================
+function getStorageKeys() {
+    try {
+        const raw = localStorage.getItem('habitforge_user');
+        if (raw) {
+            const user = JSON.parse(raw);
+            // Use UID-scoped keys for real accounts; shared keys for guest
+            if (user && user.uid && user.uid !== 'guest') {
+                return {
+                    habits: `${STORAGE_KEY_HABITS}_${user.uid}`,
+                    data:   `${STORAGE_KEY_DATA}_${user.uid}`,
+                };
+            }
+        }
+    } catch (e) { /* ignore */ }
+    // Guest / not logged in — use default shared keys
+    return { habits: STORAGE_KEY_HABITS, data: STORAGE_KEY_DATA };
+}
 
 // ============================================
 // LocalStorage Operations
 // ============================================
 
 function loadHabits() {
-    const stored = localStorage.getItem(STORAGE_KEY_HABITS);
+    const { habits: key } = getStorageKeys();
+    const stored = localStorage.getItem(key);
     if (stored) {
         habits = JSON.parse(stored);
     } else {
@@ -37,20 +61,32 @@ function loadHabits() {
 }
 
 function saveHabits() {
-    localStorage.setItem(STORAGE_KEY_HABITS, JSON.stringify(habits));
+    const { habits: key } = getStorageKeys();
+    localStorage.setItem(key, JSON.stringify(habits));
+    if (typeof syncToFirestore === 'function') syncToFirestore();
 }
 
 function loadHabitData() {
-    const stored = localStorage.getItem(STORAGE_KEY_DATA);
-    if (stored) {
-        habitData = JSON.parse(stored);
-    } else {
-        habitData = {};
-    }
+    const { data: key } = getStorageKeys();
+    const stored = localStorage.getItem(key);
+    habitData = stored ? JSON.parse(stored) : {};
 }
 
 function saveHabitData() {
-    localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(habitData));
+    const { data: key } = getStorageKeys();
+    localStorage.setItem(key, JSON.stringify(habitData));
+    if (typeof syncToFirestore === 'function') syncToFirestore();
+}
+
+// ============================================
+// Called by auth.js after a successful login.
+// Reloads habits + data for the newly signed-in user,
+// then refreshes the UI.
+// ============================================
+function reloadDataForUser() {
+    loadHabits();
+    loadHabitData();
+    refreshAll();
 }
 
 // ============================================
